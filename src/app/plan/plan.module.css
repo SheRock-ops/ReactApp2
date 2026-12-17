@@ -1,0 +1,589 @@
+.page {
+    --navy: #0e1429;
+    --navy-light: #19223b;
+    --gold: #d4af37;
+    --gold-light: #f4d675;
+    --muted: #aeb8ce;
+
+    background: #f5f6f8;
+    color: var(--navy);
+    min-height: 100vh;
+}
+
+.hero {
+    position: relative;
+    padding: 110px 20px;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(14, 20, 41, 0.95),
+            rgba(14, 20, 41, 0.72)
+        ),
+        url("/images/nyc-hero.jpg") center / cover no-repeat;
+    border-bottom: 4px solid var(--gold);
+}
+
+.eyebrow,
+.sectionLabel {
+    display: block;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 5vw, 76px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 25px auto;
+    max-width: 1100px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+}
+
+.goldLine {
+    width: 75px;
+    height: 3px;
+    background: var(--gold);
+    margin: 28px auto;
+}
+
+.hero p {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #d8deeb;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.plannerSection {
+    padding: 85px 0;
+}
+
+.plannerGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.formCard {
+    padding: 40px;
+    background: white;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(14, 20, 41, 0.08);
+}
+
+.formCard .sectionLabel {
+    color: #947318;
+    letter-spacing: 3px;
+}
+
+.formCard h2,
+.summaryCard h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    margin: 15px 0 35px;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.fullWidth {
+    grid-column: 1 / -1;
+}
+
+.formGrid label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.formGrid input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    background: #f8f9fc;
+    border: 1px solid #dce1e9;
+    border-radius: 8px;
+    color: var(--navy);
+    font: inherit;
+    outline: none;
+    color-scheme: light;
+    transition: 0.25s ease;
+}
+
+.formGrid input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12);
+}
+
+.optionSection {
+    border: none;
+    padding: 0;
+    margin: 35px 0 0;
+    min-width: 0;
+}
+
+.optionSection legend {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.option,
+.selected {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 17px;
+    border-radius: 7px;
+    border: 1px solid #dce1e9;
+    background: #f8f9fc;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.option:hover {
+    border-color: var(--gold);
+    background: #fff9e8;
+}
+
+.selected {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--gold);
+}
+
+.actions,
+.bottomActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.primaryButton,
+.resetButton,
+.saveButton,
+.printButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.primaryButton {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.primaryButton:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+}
+
+.resetButton {
+    border-color: #dce1e9;
+    background: transparent;
+    color: var(--navy);
+}
+
+.resetButton:hover {
+    border-color: var(--gold);
+    color: #947318;
+}
+
+.summaryCard {
+    position: sticky;
+    top: 125px;
+    padding: 35px;
+    color: white;
+    background: linear-gradient(
+        145deg,
+        var(--navy),
+        var(--navy-light)
+    );
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(14, 20, 41, 0.18);
+}
+
+.summaryIcon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.summaryCard .sectionLabel {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.summaryCard h2 {
+    color: white;
+}
+
+.summaryRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+}
+
+.summaryRow span {
+    color: var(--muted);
+}
+
+.summaryRow strong {
+    color: var(--gold-light);
+    font-size: 17px;
+}
+
+.budget {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 12px;
+    padding: 25px 15px;
+    margin-top: 30px;
+}
+
+.budget span {
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.budget strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 3vw, 42px);
+    color: var(--gold);
+    overflow-wrap: anywhere;
+}
+
+.budget small,
+.summaryNote {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.summaryNote {
+    margin: 20px 0;
+}
+
+.saveButton {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.saveButton:hover:not(:disabled) {
+    background: var(--gold-light);
+}
+
+.saveButton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.error,
+.success {
+    padding: 15px;
+    margin-top: 25px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.error {
+    color: #a61b29;
+    background: #fff0f1;
+    border: 1px solid #f2b7bd;
+}
+
+.success {
+    color: #17633a;
+    background: #edf9f1;
+    border: 1px solid #b6dfc5;
+}
+
+.itinerarySection {
+    padding: 90px 0;
+    background: linear-gradient(
+        135deg,
+        var(--navy),
+        var(--navy-light)
+    );
+    color: white;
+    border-top: 4px solid var(--gold);
+}
+
+.sectionHeading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.sectionHeading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.sectionHeading p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.itineraryGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.dayCard {
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 14px;
+    transition: 0.3s ease;
+}
+
+.dayCard:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.dayHeader {
+    padding: 25px;
+    background: rgba(212, 175, 55, 0.08);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.dayHeader span {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.dayHeader h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    margin: 12px 0 0;
+}
+
+.dayContent {
+    padding: 25px;
+}
+
+.activity {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.activity:last-child {
+    border-bottom: none;
+}
+
+.activity i {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.activity small {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.activity p {
+    color: #e3e8f2;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 5px 0 0;
+}
+
+.itineraryNote {
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+.bottomActions {
+    justify-content: center;
+}
+
+.bottomActions p {
+    width: 100%;
+    text-align: center;
+}
+
+.printButton {
+    background: transparent;
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+.printButton:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.page button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+@media (max-width: 991px) {
+    .plannerGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .summaryCard {
+        position: static;
+    }
+
+    .itineraryGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 80px 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .plannerSection,
+    .itinerarySection {
+        padding: 50px 0;
+    }
+
+    .formCard,
+    .summaryCard {
+        padding: 24px;
+    }
+
+    .formGrid,
+    .itineraryGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .eyebrow,
+    .sectionLabel {
+        letter-spacing: 2px;
+    }
+
+    .actions,
+    .bottomActions {
+        flex-direction: column;
+    }
+
+    .actions button,
+    .bottomActions button {
+        width: 100%;
+    }
+}
+
+@media print {
+    .hero,
+    .plannerSection,
+    .bottomActions {
+        display: none !important;
+    }
+
+    .itinerarySection,
+    .dayCard,
+    .dayHeader {
+        background: white;
+        color: black;
+        box-shadow: none;
+    }
+
+    .itinerarySection {
+        padding: 20px 0;
+        border: none;
+    }
+
+    .itineraryGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dayCard {
+        break-inside: avoid;
+    }
+
+    .activity p,
+    .sectionHeading p,
+    .itineraryNote {
+        color: black;
+    }
+
+    .page :global(.container) {
+        max-width: 100%;
+    }
+
+    :global(header),
+    :global(footer),
+    :global(.nyc-header) {
+        display: none !important;
+    }
+}

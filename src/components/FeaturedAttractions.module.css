@@ -1,0 +1,278 @@
+.section {
+  padding: 100px 0;
+  background: linear-gradient(
+    135deg,
+    #080f21,
+    #101a32
+  );
+  color: var(--white);
+  border-top: 3px solid var(--gold);
+}
+
+.sectionHeader {
+  max-width: 850px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.sectionHeader h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.sectionHeader h2 span {
+  color: var(--gold);
+}
+
+.divider {
+  width: 75px;
+  height: 3px;
+  background: var(--gold);
+  margin: 25px auto;
+}
+
+.sectionHeader p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.attractionsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--navy-light);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+.imageWrapper {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.08);
+}
+
+.category {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 8px 14px;
+  background: var(--gold);
+  color: var(--navy);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.favoriteButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(11, 19, 43, 0.85);
+  color: var(--white);
+  font-size: 19px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.favoriteButton:hover,
+.activeFavorite {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: var(--navy);
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 28px;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cardContent h3 {
+  margin-bottom: 15px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.cardContent p {
+  flex: 1;
+  margin-bottom: 25px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.exploreLink:hover {
+  gap: 18px;
+  color: var(--gold-light);
+}
+
+.sectionBottom {
+  margin-top: 55px;
+  text-align: center;
+}
+
+.viewAllButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 18px 35px;
+  background: var(--gold);
+  color: var(--navy);
+  border: 2px solid var(--gold);
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.viewAllButton:hover {
+  background: transparent;
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.favoriteButton:focus-visible,
+.exploreLink:focus-visible,
+.viewAllButton:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+@media (max-width: 992px) {
+  .attractionsGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .card:nth-child(4) {
+    grid-column: span 2;
+  }
+
+  .card:last-child {
+    grid-column: 2 / span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 65px 0;
+  }
+
+  .sectionHeader {
+    margin-bottom: 35px;
+  }
+
+  .attractionsGrid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .card,
+  .card:nth-child(4),
+  .card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .imageWrapper {
+    height: 230px;
+  }
+
+  .cardContent {
+    padding: 22px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image,
+  .favoriteButton,
+  .exploreLink,
+  .viewAllButton {
+    transition: none;
+  }
+}

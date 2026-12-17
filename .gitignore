@@ -39,3 +39,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# NYC UNBOUND - Local Backup
+/app-backup/
+
+# TypeScript Build Cache
+*.tsbuildinfo
+
+# macOS System Files
+.DS_Store
+
+# Local backup files
+/app-backup/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# macOS system files
+.DS_Store

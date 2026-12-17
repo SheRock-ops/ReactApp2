@@ -1,0 +1,554 @@
+/* ========================================
+   NYC UNBOUND — ATTRACTION DETAILS
+======================================== */
+
+.page {
+  --navy: #0d1428;
+  --deep-navy: #080e1d;
+  --gold: #d4af37;
+  --champagne: #e6c75b;
+  --white: #ffffff;
+  --silver: #c3ccdb;
+
+  background: #f5f6f8;
+  color: var(--navy);
+}
+
+/* ========================================
+   CINEMATIC HERO
+======================================== */
+
+.hero {
+  position: relative;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--deep-navy);
+  border-bottom: 4px solid var(--gold);
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center;
+  animation: heroReveal 1.5s ease-out;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 14, 29, 0.25),
+    rgba(8, 14, 29, 0.55) 45%,
+    rgba(8, 14, 29, 0.95)
+  );
+  z-index: 1;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  padding: 80px 24px;
+  text-align: center;
+  color: var(--white);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 25px;
+  color: var(--champagne);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.category {
+  display: inline-block;
+  padding: 10px 22px;
+  margin-bottom: 24px;
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  background: rgba(13, 20, 40, 0.85);
+  color: var(--champagne);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.heroContent h1 {
+  margin: 0 0 28px;
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-shadow: 0 5px 30px rgba(0, 0, 0, 0.45);
+}
+
+.goldDivider {
+  width: 80px;
+  height: 3px;
+  margin: 25px 0;
+  background: linear-gradient(
+    90deg,
+    var(--gold),
+    var(--champagne)
+  );
+}
+
+.heroContent .goldDivider {
+  margin: 30px auto;
+}
+
+.heroContent p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--champagne);
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.contentSection {
+  padding: 90px 0;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 45px;
+}
+
+.mainContent {
+  padding: 45px;
+  background: var(--white);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(13, 20, 40, 0.07);
+}
+
+.sectionLabel {
+  display: block;
+  margin-bottom: 20px;
+  color: #92751c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.mainContent h2 {
+  margin: 0;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mainContent h2 span {
+  color: #92751c;
+}
+
+.description {
+  margin: 30px 0 40px;
+  color: #475569;
+  font-size: 1.08rem;
+  line-height: 1.95;
+}
+
+.mainContent h3 {
+  margin-bottom: 25px;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* ========================================
+   ATTRACTION HIGHLIGHTS
+======================================== */
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.highlight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: #f8f9fb;
+  border: 1px solid #e8eaf0;
+  border-radius: 10px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.highlight:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  background: #fffdf5;
+}
+
+.highlight i {
+  flex-shrink: 0;
+  color: #92751c;
+  font-size: 1.1rem;
+}
+
+.highlight span {
+  color: #334155;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* ========================================
+   DESTINATION OVERVIEW CARD
+======================================== */
+
+.infoCard {
+  position: relative;
+  overflow: hidden;
+  padding: 35px;
+  background: linear-gradient(
+    145deg,
+    var(--navy),
+    #19243d
+  );
+  color: var(--white);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(13, 20, 40, 0.18);
+}
+
+.infoCard::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--gold),
+    var(--champagne),
+    var(--gold)
+  );
+  content: "";
+}
+
+.infoIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 25px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--gold);
+  font-size: 2rem;
+}
+
+.infoCard h3 {
+  margin-bottom: 30px;
+  color: var(--champagne);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.infoItem > i {
+  flex-shrink: 0;
+  width: 28px;
+  color: var(--gold);
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.infoItem div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.infoItem span {
+  color: var(--silver);
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.infoItem strong {
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.planButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 30px;
+  padding: 17px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: linear-gradient(
+    135deg,
+    var(--gold),
+    var(--champagne)
+  );
+  color: var(--navy);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.planButton:hover {
+  transform: translateY(-3px);
+  color: var(--navy);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+}
+
+.bottomActions {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 50px;
+}
+
+.backButton,
+.favoritesButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 28px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.backButton {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.backButton:hover {
+  transform: translateY(-3px);
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.favoritesButton {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.favoritesButton:hover {
+  transform: translateY(-3px);
+  background: var(--navy);
+  color: var(--champagne);
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.planButton:focus-visible,
+.backButton:focus-visible,
+.favoritesButton:focus-visible {
+  outline: 3px solid #92751c;
+  outline-offset: 5px;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes heroReveal {
+  from {
+    opacity: 0.5;
+    transform: scale(1.06);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 992px) {
+  .hero {
+    min-height: 480px;
+  }
+
+  .contentSection {
+    padding: 65px 0;
+  }
+
+  .contentGrid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .mainContent {
+    padding: 35px;
+  }
+
+  .infoCard {
+    padding: 35px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 576px) {
+  .hero {
+    min-height: 420px;
+  }
+
+  .heroContent {
+    padding: 55px 20px;
+  }
+
+  .heroContent h1 {
+    font-size: 2.7rem;
+  }
+
+  .eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    line-height: 1.8;
+  }
+
+  .category {
+    padding: 8px 15px;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+  }
+
+  .heroContent p {
+    font-size: 0.95rem;
+  }
+
+  .contentSection {
+    padding: 40px 0;
+  }
+
+  .mainContent,
+  .infoCard {
+    padding: 25px;
+    border-radius: 12px;
+  }
+
+  .sectionLabel {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+  }
+
+  .mainContent h2 {
+    font-size: 2rem;
+  }
+
+  .mainContent h3 {
+    font-size: 1.5rem;
+  }
+
+  .description {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .highlight {
+    padding: 15px;
+  }
+
+  .bottomActions {
+    flex-direction: column;
+    margin-top: 30px;
+  }
+
+  .backButton,
+  .favoritesButton {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .heroImage {
+    animation: none;
+  }
+
+  .highlight,
+  .planButton,
+  .backButton,
+  .favoritesButton {
+    transition: none;
+  }
+
+  .highlight:hover,
+  .planButton:hover,
+  .backButton:hover,
+  .favoritesButton:hover {
+    transform: none;
+  }
+}

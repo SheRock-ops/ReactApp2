@@ -1,0 +1,747 @@
+/* ========================================
+   NYC UNBOUND — GLOBAL STYLES
+   Midnight Navy & Royal Gold
+======================================== */
+
+/* Global colour palette */
+:root {
+  --navy: #0b132b;
+  --navy-light: #1c2541;
+  --gold: #d4af37;
+  --gold-light: #f0d675;
+  --white: #ffffff;
+  --cream: #f8f9fc;
+  --muted: #a7b2c8;
+  --text: #243047;
+}
+
+/* ========================================
+   GENERAL PAGE STYLING
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cream);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* ========================================
+   BRAND LOGO
+======================================== */
+
+.brand-logo,
+.logo,
+.logo-container,
+.nyc-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.logo-icon,
+.brand-icon {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.logo-text,
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-title,
+.brand-title,
+.logo-name,
+.brand-name {
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.logo-tagline,
+.brand-tagline,
+.logo-subtitle,
+.brand-subtitle {
+  display: block;
+  color: var(--white);
+  font-size: 0.65rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ========================================
+   NAVIGATION HEADER
+======================================== */
+
+.custom-navbar,
+.nyc-navbar {
+  background: var(--navy) !important;
+  border-bottom: 2px solid var(--gold);
+  padding: 22px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  color: var(--gold) !important;
+  text-decoration: none;
+}
+
+.navbar-nav {
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-nav .nav-link {
+  color: var(--white) !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 12px !important;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--gold) !important;
+}
+
+.navbar-toggler {
+  border: 1px solid var(--gold) !important;
+  padding: 8px 12px;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+}
+
+.navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* ========================================
+   PREMIUM BUTTONS
+======================================== */
+
+.btn-gold,
+.gold-button,
+.nav-cta,
+.explore-button,
+.footer-cta,
+.footer-button,
+.footer-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--gold);
+  color: var(--navy) !important;
+  border: 1px solid var(--gold);
+  padding: 13px 24px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover,
+.gold-button:hover,
+.nav-cta:hover,
+.explore-button:hover,
+.footer-cta:hover,
+.footer-button:hover,
+.footer-cta-button:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  color: var(--navy) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+}
+
+.btn-outline-gold {
+  color: var(--gold);
+  background: transparent;
+  border: 2px solid var(--gold);
+  padding: 12px 24px;
+  border-radius: 7px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* ========================================
+   REUSABLE SECTION STYLING
+======================================== */
+
+.section-padding {
+  padding: 90px 0;
+}
+
+.section-heading,
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-label,
+.section-eyebrow {
+  color: #967313;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  color: var(--navy);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.section-description,
+.section-subtitle {
+  max-width: 750px;
+  margin: 0 auto;
+  color: #64748b;
+  line-height: 1.8;
+}
+
+.gold-divider {
+  width: 70px;
+  height: 3px;
+  background: var(--gold);
+  margin: 24px auto;
+}
+
+/* ========================================
+   PREMIUM FOOTER
+======================================== */
+
+footer,
+.custom-footer,
+.nyc-footer {
+  background: linear-gradient(
+    135deg,
+    var(--navy),
+    var(--navy-light)
+  );
+  color: var(--muted);
+  border-top: 3px solid var(--gold);
+  padding: 65px 0 0;
+}
+
+/* Organise footer content into four columns */
+.footer-grid,
+.footer-content,
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+  gap: 45px;
+  padding-bottom: 45px;
+}
+
+.footer-column,
+.footer-section,
+.footer-brand {
+  min-width: 0;
+}
+
+footer h2,
+footer h3,
+footer h4,
+footer h5,
+.footer-heading,
+.footer-title {
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.footer-description,
+.footer-about {
+  margin-top: 22px;
+  margin-bottom: 25px;
+}
+
+/* ========================================
+   FOOTER NAVIGATION LINKS
+======================================== */
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  list-style: none;
+}
+
+footer a {
+  color: #dbe2f0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+footer a:hover {
+  color: var(--gold);
+}
+
+.footer-links a {
+  display: block;
+}
+
+.footer-links a:hover {
+  transform: translateX(5px);
+}
+
+/* ========================================
+   SOCIAL MEDIA ICONS
+======================================== */
+
+.social-links,
+.footer-socials,
+.footer-social,
+.social-icons,
+.footer-social-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.social-links a,
+.footer-socials a,
+.footer-social a,
+.social-icons a,
+.footer-social-links a {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover,
+.footer-socials a:hover,
+.footer-social a:hover,
+.social-icons a:hover,
+.footer-social-links a:hover {
+  background: var(--gold);
+  color: var(--navy);
+  transform: translateY(-4px);
+}
+
+/* ========================================
+   FOOTER LOCATION AND COPYRIGHT
+======================================== */
+
+.footer-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-location i {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  padding: 25px 0;
+  margin-top: 30px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.footer-bottom span,
+.footer-bottom strong,
+.footer-bottom a {
+  color: var(--gold);
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 991px) {
+  .navbar-nav {
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+
+  .nav-cta {
+    margin-top: 12px;
+  }
+
+  .footer-grid,
+  .footer-content,
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+  }
+
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .section-padding {
+    padding: 65px 0;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 576px) {
+  .custom-navbar,
+  .nyc-navbar {
+    padding: 15px 0;
+  }
+
+  .logo-title,
+  .brand-title,
+  .logo-name,
+  .brand-name {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+  }
+
+  .logo-tagline,
+  .brand-tagline,
+  .logo-subtitle,
+  .brand-subtitle {
+    font-size: 0.5rem;
+    letter-spacing: 1.5px;
+  }
+
+  .footer-grid,
+  .footer-content,
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  footer,
+  .custom-footer,
+  .nyc-footer {
+    padding-top: 45px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .section-padding {
+    padding: 50px 0;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* ========================================
+   FOOTER LINK ALIGNMENT
+======================================== */
+
+/* Display footer navigation links vertically. */
+.footer-grid a:not(.brand-logo),
+.footer-content a:not(.brand-logo) {
+  text-decoration: none;
+}
+
+/* Organise navigation links into individual rows. */
+.footer-column > a,
+.footer-section > a,
+.footer-links > a,
+.footer-nav > a {
+  display: block;
+  width: fit-content;
+  margin-bottom: 12px;
+  line-height: 1.6;
+  color: #dbe2f0;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Highlight navigation links on hover. */
+.footer-column > a:hover,
+.footer-section > a:hover,
+.footer-links > a:hover,
+.footer-nav > a:hover {
+  color: var(--gold);
+  transform: translateX(5px);
+}
+/* ========================================
+   CENTERED FOOTER COPYRIGHT SECTION
+======================================== */
+
+/* Center the copyright and developer credits. */
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  gap: 8px;
+  padding: 25px 0;
+  margin-top: 30px;
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+/* Maintain consistent copyright typography. */
+.footer-bottom p {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* Highlight developer credits in royal gold. */
+.footer-bottom span,
+.footer-bottom strong,
+.footer-bottom a {
+  color: var(--gold);
+}
+/* ========================================
+   NYC UNBOUND — NAVIGATION HEADER
+======================================== */
+
+.nyc-header {
+  background: var(--navy);
+  border-bottom: 2px solid var(--gold);
+  padding: 22px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nyc-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 30px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand-tagline {
+  color: var(--white);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+}
+
+.nyc-header .nyc-nav-link {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px !important;
+  transition: color 0.3s ease;
+}
+
+.nyc-header .nyc-nav-link:hover,
+.nyc-header .nyc-nav-link.active {
+  color: var(--gold);
+}
+
+.nav-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 14px 20px;
+  margin-left: 15px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.nav-explore-btn:hover {
+  background: var(--gold-light);
+  color: var(--navy);
+  transform: translateY(-2px);
+}
+
+.nyc-header .navbar-toggler {
+  border-color: var(--gold);
+}
+
+@media (max-width: 991px) {
+  .nyc-header .navbar-collapse {
+    padding-top: 20px;
+  }
+
+  .nav-explore-btn {
+    margin: 15px 0 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 20px;
+  }
+
+  .brand-tagline {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 23px;
+  }
+}

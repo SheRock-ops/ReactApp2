@@ -1,0 +1,659 @@
+/* ========================================
+   NYC UNBOUND — ABOUT PAGE
+   Midnight Navy & Royal Gold
+======================================== */
+
+.aboutPage {
+  --navy: #0d1329;
+  --navy-light: #1a233b;
+  --gold: #d4af37;
+  --gold-light: #f1d875;
+  --white: #ffffff;
+  --muted: #64748b;
+
+  overflow: hidden;
+  background: #f7f8fa;
+  color: var(--navy);
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.hero {
+  min-height: 680px;
+  padding: 110px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(13, 19, 41, 0.92),
+      rgba(13, 19, 41, 0.62)
+    ),
+    url("/images/nyc-hero.jpg") center / cover no-repeat;
+
+  border-bottom: 4px solid var(--gold);
+}
+
+.heroContent {
+  width: 100%;
+  max-width: 1100px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #92751b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.eyebrow i {
+  margin-right: 10px;
+}
+
+.hero .eyebrow,
+.purpose .eyebrow,
+.technology .eyebrow,
+.cta .eyebrow {
+  color: var(--gold);
+}
+
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 30px;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--gold);
+  margin-top: 14px;
+}
+
+.divider,
+.leftDivider {
+  width: 80px;
+  height: 3px;
+  background: var(--gold);
+  margin: 28px auto;
+}
+
+.leftDivider {
+  margin: 28px 0;
+}
+
+.hero p {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  color: #e2e8f0;
+  font-size: 1.2rem;
+  line-height: 1.9;
+}
+
+.heroButton,
+.primaryButton,
+.secondaryButton,
+.githubButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 17px 30px;
+  border: 2px solid var(--gold);
+  border-radius: 7px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.heroButton,
+.primaryButton {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.heroButton:hover,
+.primaryButton:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  color: var(--navy);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
+}
+
+/* ========================================
+   OUR STORY
+======================================== */
+
+.story {
+  padding: 110px 0;
+  background: var(--white);
+  scroll-margin-top: 120px;
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.storyImage {
+  min-height: 540px;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(13, 19, 41, 0.8),
+      transparent 55%
+    ),
+    url("/images/brooklyn-bridge.jpg")
+      center / cover no-repeat;
+
+  box-shadow: 0 20px 45px rgba(13, 19, 41, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+}
+
+.imageCaption {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  right: 28px;
+  color: var(--white);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.imageCaption i {
+  color: var(--gold);
+  margin-right: 10px;
+}
+
+.storyContent h2,
+.sectionHeader h2,
+.developerCard h2,
+.cta h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.3rem, 4vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.storyContent h2 span {
+  display: block;
+  color: #92751b;
+  margin-top: 10px;
+}
+
+.storyContent p {
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.95;
+  margin-bottom: 20px;
+}
+
+.signature {
+  margin-top: 35px;
+  padding-left: 22px;
+  border-left: 3px solid var(--gold);
+  color: #92751b;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* ========================================
+   SHARED SECTION HEADINGS
+======================================== */
+
+.sectionHeader {
+  max-width: 850px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.sectionHeader p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.purpose .sectionHeader p,
+.technology .sectionHeader p {
+  color: #cbd5e1;
+}
+
+/* ========================================
+   MISSION & VISION
+======================================== */
+
+.purpose {
+  padding: 100px 0;
+  color: var(--white);
+  background: linear-gradient(
+    135deg,
+    var(--navy),
+    var(--navy-light)
+  );
+}
+
+.purposeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.purposeCard {
+  padding: 50px 40px;
+  text-align: center;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: all 0.3s ease;
+}
+
+.purposeCard:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.iconCircle {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  font-size: 2rem;
+}
+
+.purposeCard h3 {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.purposeCard p {
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* ========================================
+   CORE VALUES
+======================================== */
+
+.values {
+  padding: 100px 0;
+  background: #f7f8fa;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.valueCard {
+  padding: 40px 28px;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(13, 19, 41, 0.06);
+  transition: all 0.3s ease;
+}
+
+.valueCard:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 18px 35px rgba(13, 19, 41, 0.12);
+}
+
+.valueCard h3 {
+  font-family: Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.valueCard p {
+  color: var(--muted);
+  line-height: 1.85;
+  margin: 0;
+}
+
+/* ========================================
+   TECHNOLOGY STACK
+======================================== */
+
+.technology {
+  padding: 100px 0;
+  color: var(--white);
+  background: linear-gradient(
+    135deg,
+    var(--navy),
+    var(--navy-light)
+  );
+  border-top: 3px solid var(--gold);
+  border-bottom: 3px solid var(--gold);
+}
+
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.techCard {
+  padding: 35px 15px;
+  text-align: center;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: all 0.3s ease;
+}
+
+.techCard:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.techCard i {
+  display: block;
+  color: var(--gold);
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+}
+
+.techCard h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ========================================
+   DEVELOPER SPOTLIGHT
+======================================== */
+
+.developer {
+  padding: 110px 0;
+  background: #f7f8fa;
+}
+
+.developerCard {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 65px 70px;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(13, 19, 41, 0.08);
+}
+
+.developerAvatar {
+  width: 125px;
+  height: 125px;
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  background: linear-gradient(
+    135deg,
+    var(--navy),
+    var(--navy-light)
+  );
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  font-family: Georgia, serif;
+  font-size: 3rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 10px rgba(212, 175, 55, 0.08);
+}
+
+.developerCard h3 {
+  font-family: Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.developerRole {
+  display: block;
+  color: #92751b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.developerCard p {
+  max-width: 750px;
+  margin: 0 auto 20px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.githubButton {
+  margin-top: 20px;
+  color: var(--gold);
+  background: var(--navy);
+}
+
+.githubButton:hover {
+  color: var(--navy);
+  background: var(--gold);
+  transform: translateY(-4px);
+}
+
+/* ========================================
+   FINAL CALL TO ACTION
+======================================== */
+
+.cta {
+  padding: 100px 24px;
+  text-align: center;
+  color: var(--white);
+
+  background:
+    linear-gradient(
+      rgba(13, 19, 41, 0.91),
+      rgba(13, 19, 41, 0.91)
+    ),
+    url("/images/times-square.jpg")
+      center / cover no-repeat;
+}
+
+.ctaIcon {
+  display: block;
+  color: var(--gold);
+  font-size: 3rem;
+  margin-bottom: 25px;
+}
+
+.cta p {
+  max-width: 650px;
+  margin: 0 auto 35px;
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  line-height: 1.9;
+}
+
+.ctaActions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.secondaryButton {
+  color: var(--white);
+  background: transparent;
+}
+
+.secondaryButton:hover {
+  color: var(--navy);
+  background: var(--gold);
+  transform: translateY(-4px);
+}
+
+.heroButton:focus-visible,
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.githubButton:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 5px;
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 992px) {
+  .hero {
+    min-height: 580px;
+  }
+
+  .storyGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .storyImage {
+    min-height: 420px;
+  }
+
+  .valuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .techGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .developerCard {
+    padding: 50px 35px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 576px) {
+  .hero {
+    min-height: 550px;
+    padding: 75px 20px;
+  }
+
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+  }
+
+  .story,
+  .purpose,
+  .values,
+  .technology,
+  .developer,
+  .cta {
+    padding: 65px 0;
+  }
+
+  .storyImage {
+    min-height: 320px;
+  }
+
+  .storyGrid {
+    gap: 30px;
+  }
+
+  .purposeGrid,
+  .valuesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .techGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .purposeCard,
+  .valueCard {
+    padding: 30px 22px;
+  }
+
+  .developerCard {
+    padding: 40px 22px;
+  }
+
+  .developerCard h3 {
+    font-size: 1.5rem;
+  }
+
+  .developerAvatar {
+    width: 100px;
+    height: 100px;
+    font-size: 2.5rem;
+  }
+
+  .ctaActions {
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .secondaryButton,
+  .heroButton {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .aboutPage *,
+  .aboutPage *::before,
+  .aboutPage *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

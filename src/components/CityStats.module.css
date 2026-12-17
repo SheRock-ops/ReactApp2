@@ -1,0 +1,134 @@
+/* ========================================
+   NYC UNBOUND — CITY STATISTICS
+   Premium responsive statistics section
+======================================== */
+
+/* Main section background and spacing */
+.statsSection {
+  background: linear-gradient(
+    135deg,
+    #0b132b,
+    #1c2541
+  );
+  padding: 85px 0;
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+}
+
+/* Section introduction */
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.sectionHeader h2 {
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-top: 18px;
+}
+
+.sectionHeader p {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.divider {
+  width: 65px;
+  height: 3px;
+  background: var(--gold);
+  margin: 22px auto;
+}
+
+/* Four-column statistics layout */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* Individual statistic cards */
+.statCard {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 14px;
+  padding: 40px 20px;
+  text-align: center;
+  transition: transform 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Interactive hover effect */
+.statCard:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Gold statistic icons */
+.statIcon {
+  color: var(--gold);
+  font-size: 2.8rem;
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* Statistic values */
+.statCard h3 {
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Statistic descriptions */
+.statCard p {
+  color: var(--white);
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* Tablet layout */
+@media (max-width: 991px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statsSection {
+    padding: 65px 0;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 576px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .statsSection {
+    padding: 50px 0;
+  }
+
+  .statCard {
+    padding: 30px 20px;
+  }
+
+  .statCard h3 {
+    font-size: 2.5rem;
+  }
+}
