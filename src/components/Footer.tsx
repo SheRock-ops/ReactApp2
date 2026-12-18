@@ -1,11 +1,20 @@
 /* ========================================
    NYC UNBOUND — PREMIUM FOOTER
+   Brand Identity, Navigation & Social Links
 ======================================== */
 
+// Next.js Link supports internal client-side navigation.
 import Link from "next/link";
+
+// Import the reusable application logo component.
 import Logo from "./Logo";
 
-// Define the application navigation links.
+/* ========================================
+   QUICK NAVIGATION CONFIGURATION
+======================================== */
+
+// Centralized navigation links for consistent
+// access to the application's main pages.
 const quickLinks = [
   { name: "Home", href: "/" },
   { name: "Attractions", href: "/attractions" },
@@ -16,7 +25,12 @@ const quickLinks = [
   { name: "Contact Us", href: "/contact" },
 ];
 
-// Define the five boroughs of New York City.
+/* ========================================
+   NEW YORK CITY BOROUGHS
+======================================== */
+
+// Collection of the five boroughs displayed
+// in the destination exploration section.
 const boroughs = [
   "Manhattan",
   "Brooklyn",
@@ -25,7 +39,12 @@ const boroughs = [
   "Staten Island",
 ];
 
-// Define external social media resources.
+/* ========================================
+   SOCIAL MEDIA CONFIGURATION
+======================================== */
+
+// External tourism resources with corresponding
+// Bootstrap Icons and destination URLs.
 const socialLinks = [
   {
     name: "Instagram",
@@ -44,17 +63,37 @@ const socialLinks = [
   },
 ];
 
-// Export the reusable Footer component.
+/* ========================================
+   REUSABLE FOOTER COMPONENT
+======================================== */
+
+/**
+ * Displays the application's global footer.
+ * Provides consistent branding, internal navigation,
+ * external tourism resources, and travel planning links.
+ *
+ * Configuration arrays are used to dynamically render
+ * navigation items and reduce repetitive JSX.
+ */
 export function Footer() {
   return (
     <footer className="custom-footer">
       <div className="container">
 
-        {/* Main footer content */}
+        {/* ========================================
+            MAIN FOOTER GRID
+        ======================================== */}
+
         <div className="footer-grid">
 
-          {/* Brand identity and introduction */}
+          {/* ========================================
+              BRAND IDENTITY & INTRODUCTION
+          ======================================== */}
+
           <div className="footer-brand">
+
+            {/* Reuse the logo and link it to the homepage. */}
+
             <Link href="/" className="brand-link">
               <Logo />
             </Link>
@@ -66,7 +105,17 @@ export function Footer() {
               energy of New York City.
             </p>
 
-            {/* Social media navigation */}
+            {/* ========================================
+                SOCIAL MEDIA NAVIGATION
+            ======================================== */}
+
+            {/*
+              Dynamically render external social media links.
+              Open destinations in a separate browser tab.
+              The rel attributes improve external link security,
+              while aria-label provides accessible link names.
+            */}
+
             <div className="footer-socials">
               {socialLinks.map((social) => (
                 <a
@@ -82,9 +131,14 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick navigation links */}
+          {/* ========================================
+              QUICK NAVIGATION LINKS
+          ======================================== */}
+
           <div className="footer-column">
             <h3>Quick Links</h3>
+
+            {/* Generate internal links from the configuration array. */}
 
             {quickLinks.map((link) => (
               <Link key={link.href} href={link.href}>
@@ -93,9 +147,17 @@ export function Footer() {
             ))}
           </div>
 
-          {/* Borough exploration links */}
+          {/* ========================================
+              BOROUGH EXPLORATION
+          ======================================== */}
+
           <div className="footer-column">
             <h3>Explore NYC</h3>
+
+            {/* 
+              Display all five boroughs dynamically.
+              Each link directs visitors to the boroughs overview.
+            */}
 
             {boroughs.map((borough) => (
               <Link key={borough} href="/boroughs">
@@ -104,7 +166,10 @@ export function Footer() {
             ))}
           </div>
 
-          {/* Travel planning call to action */}
+          {/* ========================================
+              TRAVEL PLANNING & CONTACT
+          ======================================== */}
+
           <div className="footer-column">
             <h3>Your Next Adventure</h3>
 
@@ -113,15 +178,21 @@ export function Footer() {
               Make every New York moment count.
             </p>
 
+            {/* Direct visitors to the travel planning page. */}
+
             <Link href="/plan" className="footer-cta">
               <i className="bi bi-airplane me-2"></i>
               Start Planning
             </Link>
 
+            {/* Display the application's destination location. */}
+
             <p className="footer-location">
               <i className="bi bi-geo-alt me-2"></i>
               New York City, USA
             </p>
+
+            {/* Provide convenient access to the contact page. */}
 
             <Link href="/contact">
               <i className="bi bi-envelope me-2"></i>
@@ -131,7 +202,10 @@ export function Footer() {
 
         </div>
 
-        {/* Copyright information */}
+        {/* ========================================
+            COPYRIGHT & OWNERSHIP
+        ======================================== */}
+
         <div className="footer-bottom">
           <p>
             &copy; 2026 NYC UNBOUND. All rights reserved.

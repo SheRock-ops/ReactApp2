@@ -1,10 +1,24 @@
 /* ========================================
    NYC UNBOUND — ATTRACTION DATA
+   Centralized destination information for
+   attraction cards and dynamic detail pages.
 ======================================== */
 
+// Import the attraction model for type-safe destination data.
 import type { Attraction } from "../models/Attraction";
 
+/* ========================================
+   CENTRALIZED ATTRACTION COLLECTION
+======================================== */
+
+// Each attraction contains a unique ID, URL-friendly slug,
+// destination information, image path, and visitor highlights.
 export const attractions: Attraction[] = [
+
+  /* ========================================
+     01 — STATUE OF LIBERTY
+  ======================================== */
+
   {
     id: 1,
     slug: "statue-of-liberty",
@@ -26,6 +40,11 @@ export const attractions: Attraction[] = [
       "Scenic ferry experience",
     ],
   },
+
+  /* ========================================
+     02 — EMPIRE STATE BUILDING
+  ======================================== */
+
   {
     id: 2,
     slug: "empire-state-building",
@@ -47,6 +66,11 @@ export const attractions: Attraction[] = [
       "Nighttime city experiences",
     ],
   },
+
+  /* ========================================
+     03 — CENTRAL PARK
+  ======================================== */
+
   {
     id: 3,
     slug: "central-park",
@@ -68,6 +92,11 @@ export const attractions: Attraction[] = [
       "Jacqueline Kennedy Onassis Reservoir",
     ],
   },
+
+  /* ========================================
+     04 — BROOKLYN BRIDGE
+  ======================================== */
+
   {
     id: 4,
     slug: "brooklyn-bridge",
@@ -89,6 +118,11 @@ export const attractions: Attraction[] = [
       "Sunrise and sunset photography",
     ],
   },
+
+  /* ========================================
+     05 — TIMES SQUARE
+  ======================================== */
+
   {
     id: 5,
     slug: "times-square",
@@ -112,6 +146,17 @@ export const attractions: Attraction[] = [
   },
 ];
 
+/* ========================================
+   ATTRACTION LOOKUP BY SLUG
+======================================== */
+
+/**
+ * Retrieves an attraction using its URL-friendly slug.
+ * Supports dynamic Next.js routes and page metadata.
+ *
+ * @param slug - Unique URL identifier of the attraction.
+ * @returns The matching attraction or undefined.
+ */
 export function getAttractionBySlug(
   slug: string
 ): Attraction | undefined {
@@ -120,6 +165,17 @@ export function getAttractionBySlug(
   );
 }
 
+/* ========================================
+   ATTRACTION LOOKUP BY ID
+======================================== */
+
+/**
+ * Retrieves an attraction using its numerical identifier.
+ * Provides a reusable lookup function for application components.
+ *
+ * @param id - Unique numerical identifier of the attraction.
+ * @returns The matching attraction or undefined.
+ */
 export function getAttractionById(
   id: number
 ): Attraction | undefined {

@@ -1,8 +1,16 @@
 "use client";
 
+/* ========================================
+   NYC UNBOUND — TRIP PLANNER
+   Route: /plan
+======================================== */
+
+// React hooks manage form state and restore saved trips.
 import { useEffect, useState } from "react";
+// Component-scoped CSS Module styles.
 import styles from "./plan.module.css";
 
+// Available boroughs for the multi-select controls.
 const boroughOptions = [
   "Manhattan",
   "Brooklyn",
@@ -11,6 +19,7 @@ const boroughOptions = [
   "Staten Island",
 ];
 
+// Travel preferences used to customize evening activities.
 const interestOptions = [
   "Iconic Landmarks",
   "Arts & Culture",
@@ -20,6 +29,7 @@ const interestOptions = [
   "Entertainment",
 ];
 
+// Map each borough to its predefined destination suggestions.
 const destinations: Record<string, string[]> = {
   Manhattan: [
     "Times Square",
@@ -51,6 +61,7 @@ const destinations: Record<string, string[]> = {
   ],
 };
 
+// Map each travel interest to a suggested activity.
 const interestActivities: Record<string, string> = {
   "Iconic Landmarks": "Explore famous landmarks",
   "Arts & Culture": "Visit a museum or gallery",
@@ -60,6 +71,7 @@ const interestActivities: Record<string, string> = {
   Entertainment: "Experience local entertainment",
 };
 
+// Type-safe model for the controlled trip planning form.
 interface TripPlan {
   travelerName: string;
   arrivalDate: string;
@@ -70,6 +82,7 @@ interface TripPlan {
   interests: string[];
 }
 
+// Model for a single day of the generated itinerary.
 interface ItineraryDay {
   day: number;
   borough: string;
@@ -78,6 +91,7 @@ interface ItineraryDay {
   evening: string;
 }
 
+// Default form values used on initialization and reset.
 const initialPlan: TripPlan = {
   travelerName: "",
   arrivalDate: "",
@@ -88,13 +102,20 @@ const initialPlan: TripPlan = {
   interests: ["Iconic Landmarks"],
 };
 
+/**
+ * Interactive trip planner with validation, itinerary generation,
+ * budget estimation, and browser-based persistence.
+ */
 export default function PlanPage() {
+  // Store form inputs, generated days, and user feedback separately.
   const [plan, setPlan] = useState<TripPlan>(initialPlan);
   const [itinerary, setItinerary] = useState<ItineraryDay[]>([]);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  // Restore the saved trip after mounting in the browser.
   useEffect(() => {
+    // Defer the storage read and resulting state updates.
     const timer = window.setTimeout(() => {
       try {
         const saved = localStorage.getItem("nyc-unbound-trip");
@@ -109,9 +130,11 @@ export default function PlanPage() {
       }
     }, 0);
 
+    // Cancel pending work when the component unmounts.
     return () => window.clearTimeout(timer);
   }, []);
 
+  // Calculate inclusive travel days from the selected dates.
   const duration =
     plan.arrivalDate && plan.departureDate
       ? Math.max(
@@ -124,23 +147,28 @@ export default function PlanPage() {
         )
       : 0;
 
+  // Derive the group spending estimate from days, travelers, and daily budget.
   const totalBudget =
     duration * plan.travelers * plan.dailyBudget;
 
+  // Generic key and indexed value types enforce matching form field types.
   function updatePlan<K extends keyof TripPlan>(
     key: K,
     value: TripPlan[K]
   ) {
+    // Preserve unchanged fields using an immutable functional update.
     setPlan((previous) => ({
       ...previous,
       [key]: value,
     }));
 
+    // Invalidate generated results and feedback when the plan changes.
     setItinerary([]);
     setMessage("");
     setError("");
   }
 
+  // Add or remove a borough or interest without mutating the array.
   function toggleOption(
     key: "boroughs" | "interests",
     value: string
@@ -155,25 +183,30 @@ export default function PlanPage() {
     );
   }
 
+  // Validate the form before generating suggested activities.
   function generateItinerary() {
     setError("");
     setMessage("");
 
+    // Require a non-blank traveler name.
     if (!plan.travelerName.trim()) {
       setError("Please enter your name.");
       return;
     }
 
+    // Require both travel dates.
     if (!plan.arrivalDate || !plan.departureDate) {
       setError("Please select your travel dates.");
       return;
     }
 
+    // Limit the trip to a duration of 1–30 days.
     if (duration < 1 || duration > 30) {
       setError("Please select a trip between 1 and 30 days.");
       return;
     }
 
+    // Validate the traveler count and finite positive spending allowance.
     if (
       !Number.isInteger(plan.travelers) ||
       plan.travelers < 1 ||
@@ -185,27 +218,33 @@ export default function PlanPage() {
       return;
     }
 
+    // Require at least one borough.
     if (plan.boroughs.length === 0) {
       setError("Please select at least one borough.");
       return;
     }
 
+    // Require at least one travel interest.
     if (plan.interests.length === 0) {
       setError("Please select at least one travel interest.");
       return;
     }
 
+    // Generate one itinerary entry per day using predefined suggestions.
     const generated = Array.from(
       { length: duration },
       (_, index) => {
+        // Cycle through selected boroughs using the remainder operator.
         const borough =
           plan.boroughs[index % plan.boroughs.length];
 
         const places = destinations[borough];
 
+        // Cycle through selected interests for evening activities.
         const interest =
           plan.interests[index % plan.interests.length];
 
+        // Assign morning, afternoon, and evening suggestions.
         return {
           day: index + 1,
           borough,
@@ -220,6 +259,7 @@ export default function PlanPage() {
     setMessage("Your personalized NYC adventure is ready!");
   }
 
+  // Persist the current plan and generated itinerary as JSON in localStorage.
   function saveTrip() {
     if (itinerary.length === 0) {
       setError("Please generate your itinerary first.");
@@ -239,6 +279,7 @@ export default function PlanPage() {
     }
   }
 
+  // Restore default inputs and remove the saved trip from browser storage.
   function resetTrip() {
     setPlan(initialPlan);
     setItinerary([]);
@@ -252,6 +293,7 @@ export default function PlanPage() {
     }
   }
 
+  // Format spending estimates as US dollar currency.
   function formatMoney(amount: number) {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
@@ -262,6 +304,7 @@ export default function PlanPage() {
 
   return (
     <main className={styles.page}>
+      {/* Hero introduction and travel planning message. */}
       <section className={styles.hero}>
         <div className="container">
           <span className={styles.eyebrow}>
@@ -282,9 +325,11 @@ export default function PlanPage() {
         </div>
       </section>
 
+      {/* Planner form and live budget summary. */}
       <section className={styles.plannerSection}>
         <div className="container">
           <div className={styles.plannerGrid}>
+            {/* Prevent native submission and generate the itinerary in React. */}
             <form
               className={styles.formCard}
               onSubmit={(event) => {
@@ -298,6 +343,7 @@ export default function PlanPage() {
 
               <h2>Build Your NYC Adventure</h2>
 
+              {/* Controlled inputs synchronize form values with React state. */}
               <div className={styles.formGrid}>
                 <div className={styles.fullWidth}>
                   <label htmlFor="travelerName">
@@ -392,6 +438,7 @@ export default function PlanPage() {
                 </div>
               </div>
 
+              {/* Borough selection uses toggle buttons with accessible pressed states. */}
               <fieldset className={styles.optionSection}>
                 <legend>Which boroughs would you like to explore?</legend>
 
@@ -417,6 +464,7 @@ export default function PlanPage() {
                 </div>
               </fieldset>
 
+              {/* Interest selection controls the suggested evening activities. */}
               <fieldset className={styles.optionSection}>
                 <legend>What inspires your adventure?</legend>
 
@@ -441,6 +489,7 @@ export default function PlanPage() {
                 </div>
               </fieldset>
 
+              {/* Announce validation errors and successful operations. */}
               {error && (
                 <p role="alert" className={styles.error}>
                   {error}
@@ -453,6 +502,7 @@ export default function PlanPage() {
                 </p>
               )}
 
+              {/* Submit the form or reset the planner. */}
               <div className={styles.actions}>
                 <button
                   type="submit"
@@ -473,6 +523,7 @@ export default function PlanPage() {
               </div>
             </form>
 
+            {/* Display derived trip totals and the estimated spending budget. */}
             <aside className={styles.summaryCard}>
               <div className={styles.summaryIcon}>
                 <i className="bi bi-luggage" />
@@ -522,6 +573,7 @@ export default function PlanPage() {
                 separately.
               </p>
 
+              {/* Saving is available only after an itinerary has been generated. */}
               <button
                 type="button"
                 className={styles.saveButton}
@@ -536,6 +588,7 @@ export default function PlanPage() {
         </div>
       </section>
 
+      {/* Render the personalized itinerary only when generated days exist. */}
       {itinerary.length > 0 && (
         <section className={styles.itinerarySection}>
           <div className="container">
@@ -556,6 +609,7 @@ export default function PlanPage() {
               </p>
             </div>
 
+            {/* Render each itinerary day using its day number as the React key. */}
             <div className={styles.itineraryGrid}>
               {itinerary.map((item) => (
                 <article
@@ -569,6 +623,7 @@ export default function PlanPage() {
                     <h3>{item.borough}</h3>
                   </div>
 
+                  {/* Present suggested activities by time of day. */}
                   <div className={styles.dayContent}>
                     <div className={styles.activity}>
                       <i className="bi bi-sunrise" />
@@ -598,11 +653,13 @@ export default function PlanPage() {
               ))}
             </div>
 
+            {/* Clarify that suggestions are not verified bookings or schedules. */}
             <p className={styles.itineraryNote}>
               Suggested activities only. Check opening hours,
               transportation, and ticket availability before visiting.
             </p>
 
+            {/* Provide persistence and native browser printing actions. */}
             <div className={styles.bottomActions}>
               <button
                 type="button"

@@ -5,19 +5,31 @@
    Dynamic Navigation & Personal Favorites
 ======================================== */
 
+// Next.js components for optimized images and internal navigation.
 import Image from "next/image";
 import Link from "next/link";
 
+// Custom hook for managing persistent favorite attractions.
 import useFavorites from "../hooks/useFavorites";
+
+// Centralized attraction dataset shared across the application.
 import { attractions } from "../data/attractions";
 
+// Component-scoped styles for the attraction cards and layout.
 import styles from "./FeaturedAttractions.module.css";
 
 /* ========================================
    FEATURED ATTRACTIONS COMPONENT
 ======================================== */
 
+/**
+ * Displays a responsive collection of iconic NYC attractions.
+ * Uses a client component to support interactive favorites,
+ * browser storage, and dynamic user interactions.
+ */
 export default function FeaturedAttractions() {
+
+  // Retrieve favorite operations and storage initialization status.
   const {
     isFavorite,
     toggleFavorite,
@@ -31,7 +43,9 @@ export default function FeaturedAttractions() {
     >
       <div className="container">
 
-        {/* Section introduction */}
+        {/* ========================================
+            SECTION INTRODUCTION
+        ======================================== */}
 
         <div className={styles.sectionHeader}>
           <span className={styles.eyebrow}>
@@ -51,10 +65,14 @@ export default function FeaturedAttractions() {
           </p>
         </div>
 
-        {/* Attraction cards */}
+        {/* ========================================
+            DYNAMIC ATTRACTION GRID
+        ======================================== */}
 
         <div className={styles.attractionsGrid}>
           {attractions.map((attraction) => {
+
+            // Determine whether the current attraction is saved.
             const saved = isFavorite(attraction.id);
 
             return (
@@ -63,9 +81,14 @@ export default function FeaturedAttractions() {
                 className={styles.card}
               >
 
-                {/* Attraction image */}
+                {/* ========================================
+                    OPTIMIZED ATTRACTION IMAGE
+                ======================================== */}
 
                 <div className={styles.imageWrapper}>
+
+                  {/* Responsive image sizing improves image delivery. */}
+
                   <Image
                     src={attraction.image}
                     alt={attraction.name}
@@ -74,11 +97,21 @@ export default function FeaturedAttractions() {
                     className={styles.image}
                   />
 
+                  {/* Display the destination category. */}
+
                   <span className={styles.category}>
                     {attraction.category}
                   </span>
 
-                  {/* Favorites button */}
+                  {/* ========================================
+                      INTERACTIVE FAVORITES BUTTON
+                  ======================================== */}
+
+                  {/* 
+                    Toggle the attraction's saved status.
+                    Disable interaction until localStorage is loaded.
+                    ARIA attributes communicate the button state.
+                  */}
 
                   <button
                     type="button"
@@ -103,6 +136,9 @@ export default function FeaturedAttractions() {
                         : "Add to Favorites"
                     }
                   >
+
+                    {/* Display a filled or outlined heart based on state. */}
+
                     <i
                       className={
                         saved
@@ -114,9 +150,14 @@ export default function FeaturedAttractions() {
                   </button>
                 </div>
 
-                {/* Attraction information */}
+                {/* ========================================
+                    ATTRACTION INFORMATION
+                ======================================== */}
 
                 <div className={styles.cardContent}>
+
+                  {/* Display the geographical location. */}
+
                   <div className={styles.location}>
                     <i
                       className="bi bi-geo-alt-fill"
@@ -126,11 +167,21 @@ export default function FeaturedAttractions() {
                     {attraction.location}
                   </div>
 
+                  {/* Display the attraction name and short description. */}
+
                   <h3>{attraction.name}</h3>
 
                   <p>{attraction.description}</p>
 
-                  {/* Dynamic attraction details link */}
+                  {/* ========================================
+                      DYNAMIC ATTRACTION NAVIGATION
+                  ======================================== */}
+
+                  {/*
+                    Construct the destination URL using its unique slug.
+                    Next.js Link enables client-side navigation to the
+                    corresponding dynamic attraction details page.
+                  */}
 
                   <Link
                     href={`/attractions/${attraction.slug}`}
@@ -150,7 +201,11 @@ export default function FeaturedAttractions() {
           })}
         </div>
 
-        {/* View all attractions */}
+        {/* ========================================
+            EXPLORE ALL ATTRACTIONS
+        ======================================== */}
+
+        {/* Navigate to the complete attractions collection. */}
 
         <div className={styles.sectionBottom}>
           <Link

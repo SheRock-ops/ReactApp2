@@ -1,20 +1,43 @@
 /* ========================================
    NYC UNBOUND — FIVE BOROUGHS
    Five Boroughs. Infinite Stories.
+   Route: /boroughs
 ======================================== */
 
+// Import Next.js utilities for SEO, image optimization,
+// and client-side navigation.
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+// Import page-specific styles using CSS Modules.
 import styles from "./boroughs.module.css";
 
+/* ========================================
+   PAGE METADATA & SEO
+======================================== */
+
+// Define page-specific metadata to improve search engine
+// discoverability and identify the page in browser tabs.
 export const metadata: Metadata = {
   title: "Explore the Five Boroughs | NYC UNBOUND",
   description:
     "Discover the unique culture, iconic landmarks, and extraordinary experiences of New York City's five boroughs.",
 };
 
+/* ========================================
+   BOROUGH DESTINATION DATA
+======================================== */
+
+// Store borough information in a centralized data collection.
+// Each object contains a unique identifier, branding information,
+// image path, Bootstrap icon, description, and destination highlights.
+//
+// Separating data from presentation improves maintainability
+// and supports dynamic rendering of reusable card layouts.
 const boroughs = [
+
+  // Manhattan — iconic landmarks and metropolitan culture.
   {
     id: 1,
     name: "Manhattan",
@@ -30,6 +53,8 @@ const boroughs = [
       "Broadway",
     ],
   },
+
+  // Brooklyn — creativity, architecture, and waterfront experiences.
   {
     id: 2,
     name: "Brooklyn",
@@ -45,6 +70,8 @@ const boroughs = [
       "Prospect Park",
     ],
   },
+
+  // Queens — international culture and diverse neighborhoods.
   {
     id: 3,
     name: "Queens",
@@ -60,6 +87,8 @@ const boroughs = [
       "Rockaway Beach",
     ],
   },
+
+  // The Bronx — music, sports, and cultural heritage.
   {
     id: 4,
     name: "The Bronx",
@@ -75,6 +104,8 @@ const boroughs = [
       "Arthur Avenue",
     ],
   },
+
+  // Staten Island — scenic landscapes and historic destinations.
   {
     id: 5,
     name: "Staten Island",
@@ -92,9 +123,30 @@ const boroughs = [
   },
 ];
 
+/* ========================================
+   BOROUGHS PAGE COMPONENT
+======================================== */
+
+/**
+ * Displays New York City's five boroughs through
+ * dynamically generated destination cards.
+ *
+ * Uses Next.js App Router, optimized images,
+ * nested list rendering, and reusable card layouts.
+ *
+ * This page does not require client-side state or
+ * event handlers and can render as a Server Component.
+ */
 export default function BoroughsPage() {
   return (
     <main className={styles.boroughsPage}>
+
+      {/* ========================================
+          BOROUGHS HERO SECTION
+      ======================================== */}
+
+      {/* Introduce the five boroughs and their unique identities. */}
+
       <section className={styles.pageHero}>
         <div className="container">
           <span className={styles.eyebrow}>
@@ -117,8 +169,15 @@ export default function BoroughsPage() {
         </div>
       </section>
 
+      {/* ========================================
+          BOROUGH DESTINATION COLLECTION
+      ======================================== */}
+
       <section className={styles.boroughsSection}>
         <div className="container">
+
+          {/* Introduce the borough exploration section. */}
+
           <div className={styles.sectionHeading}>
             <span>BEYOND THE SKYLINE</span>
 
@@ -131,13 +190,36 @@ export default function BoroughsPage() {
             </p>
           </div>
 
+          {/* ========================================
+              DYNAMIC BOROUGH CARD GRID
+          ======================================== */}
+
+          {/*
+            Generate one destination card for each borough.
+            Unique IDs allow React to identify individual
+            elements during list reconciliation.
+          */}
+
           <div className={styles.boroughGrid}>
             {boroughs.map((borough) => (
               <article
                 key={borough.id}
                 className={styles.boroughCard}
               >
+
+                {/* ========================================
+                    BOROUGH IMAGE & VISUAL IDENTITY
+                ======================================== */}
+
                 <div className={styles.imageWrapper}>
+
+                  {/*
+                    Use Next.js Image for image optimization.
+                    The fill property adapts the image to its container.
+                    Responsive sizes describe the expected display width
+                    on mobile and larger screens.
+                  */}
+
                   <Image
                     src={borough.image}
                     alt={borough.name}
@@ -146,11 +228,17 @@ export default function BoroughsPage() {
                     className={styles.boroughImage}
                   />
 
+                  {/* Apply a visual overlay to the destination image. */}
+
                   <div className={styles.imageOverlay}></div>
+
+                  {/* Display the borough's formatted sequence number. */}
 
                   <span className={styles.boroughNumber}>
                     0{borough.id}
                   </span>
+
+                  {/* Display the borough name and signature tagline. */}
 
                   <div className={styles.imageTitle}>
                     <h2>{borough.name}</h2>
@@ -158,10 +246,19 @@ export default function BoroughsPage() {
                   </div>
                 </div>
 
+                {/* ========================================
+                    BOROUGH INFORMATION & HIGHLIGHTS
+                ======================================== */}
+
                 <div className={styles.cardContent}>
+
+                  {/* Dynamically assign the borough's Bootstrap icon. */}
+
                   <div className={styles.boroughIcon}>
                     <i className={`bi ${borough.icon}`}></i>
                   </div>
+
+                  {/* Display the destination description. */}
 
                   <p className={styles.description}>
                     {borough.description}
@@ -171,6 +268,12 @@ export default function BoroughsPage() {
                     Must-See Highlights
                   </h3>
 
+                  {/*
+                    Use nested array mapping to render the highlights
+                    associated with each borough.
+                    Semantic list elements organize related destinations.
+                  */}
+
                   <ul className={styles.highlights}>
                     {borough.highlights.map((highlight) => (
                       <li key={highlight}>
@@ -179,6 +282,8 @@ export default function BoroughsPage() {
                       </li>
                     ))}
                   </ul>
+
+                  {/* Navigate to the main attractions collection. */}
 
                   <Link
                     href="/attractions"
@@ -194,6 +299,12 @@ export default function BoroughsPage() {
         </div>
       </section>
 
+      {/* ========================================
+          TRAVEL PLANNING CALL TO ACTION
+      ======================================== */}
+
+      {/* Encourage visitors to create a personalized itinerary. */}
+
       <section className={styles.ctaSection}>
         <div className="container">
           <i className={`bi bi-airplane ${styles.ctaIcon}`}></i>
@@ -205,6 +316,8 @@ export default function BoroughsPage() {
             peaceful shores, your next extraordinary experience
             starts here.
           </p>
+
+          {/* Navigate to the interactive travel planning page. */}
 
           <Link href="/plan" className={styles.ctaButton}>
             <i className="bi bi-calendar-check"></i>
